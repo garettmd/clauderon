@@ -1,0 +1,51 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+
+# Cargo files
+Cargo.lock
+
+# Node/Bun artifacts
+node_modules/
+**/node_modules/
+
+# Build outputs (will be generated during build)
+web/frontend/dist/
+docs/dist/
+web/shared/src/generated/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test artifacts
+screenshots/
+
+# Documentation source (not needed in image)
+*.md
+!README.md
+
+# CI/CD
+.github/
+.bazel*
+BUILD.bazel
+
+# Mobile (not needed for Docker)
+mobile/
+
+# Examples and tests (optional, included for now)
+# examples/
+# tests/

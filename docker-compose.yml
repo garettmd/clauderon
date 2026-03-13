@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  clauderon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clauderon
+    ports:
+      - "3000:3000"  # Web UI
+      - "3001:3001"  # API
+    volumes:
+      # Mount Docker socket for container management
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Persist clauderon data
+      - clauderon-data:/var/lib/clauderon
+      # Optional: Mount secrets directory
+      - ${HOME}/.clauderon/secrets:/root/.clauderon/secrets:ro
+    environment:
+      - RUST_LOG=${RUST_LOG:-info}
+      - CLAUDERON_DATA_DIR=/var/lib/clauderon
+      # Optional: Provide credentials via environment variables
+      # Uncomment and set these if not using secrets files
+      # - GITHUB_TOKEN=${GITHUB_TOKEN}
+      # - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+      # - CODEX_ACCESS_TOKEN=${CODEX_ACCESS_TOKEN}
+      # - CODEX_REFRESH_TOKEN=${CODEX_REFRESH_TOKEN}
+      # - CODEX_ID_TOKEN=${CODEX_ID_TOKEN}
+      # - CODEX_ACCOUNT_ID=${CODEX_ACCOUNT_ID}
+    restart: unless-stopped
+    # Grant access to Docker socket
+    user: root
+    networks:
+      - clauderon-network
+
+volumes:
+  clauderon-data:
+    driver: local
+
+networks:
+  clauderon-network:
+    driver: bridge
